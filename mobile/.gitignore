@@ -1,0 +1,4 @@
+# Dépendances et fichiers générés (reconstruits par tools/build-www.js)
+node_modules/
+www/
+test/.build/

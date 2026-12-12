@@ -1,0 +1,1495 @@
+{
+ "namespace": "http://www.glory.co.jp/bruebox.xsd",
+ "wsdlNamespace": "http://www.glory.co.jp/bruebox.wsdl",
+ "ops": {
+  "OccupyOperation": {
+   "action": "OccupyOperation",
+   "input": "OccupyRequest",
+   "output": "OccupyResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "OccupyImg"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "ReleaseOperation": {
+   "action": "ReleaseOperation",
+   "input": "ReleaseRequest",
+   "output": "ReleaseResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "GetStatus": {
+   "action": "GetStatus",
+   "input": "StatusRequest",
+   "output": "StatusResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Status": {
+     "c": {
+      "Code": "i",
+      "DevStatus": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    },
+    "Cash": {
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    },
+    "RequireVerifyInfos": {
+     "c": {
+      "RequireVerifyDenominationInfos": {
+       "c": {
+        "RequireVerifyDenomination": {
+         "l": 1,
+         "c": {
+          "Cash": {
+           "c": {
+            "Denomination": {
+             "l": 1,
+             "c": {
+              "Piece": "i",
+              "Status": "i"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "RequireVerifyCollectionContainerInfos": {
+       "c": {
+        "RequireVerifyCollectionContainer": {
+         "l": 1,
+         "c": {
+          "SerialNo": "s"
+         }
+        }
+       }
+      },
+      "RequireVerifyMixStackerInfos": {
+       "c": {
+        "RequireVerifyMixStacker": {
+         "l": 1,
+         "c": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "OpenOperation": {
+   "action": "OpenOperation",
+   "input": "OpenRequest",
+   "output": "OpenResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "User",
+    "UserPwd",
+    "DeviceName",
+    "CustomId"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "SessionID": "s"
+   }
+  },
+  "CloseOperation": {
+   "action": "CloseOperation",
+   "input": "CloseRequest",
+   "output": "CloseResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "ChangeOperation": {
+   "action": "ChangeOperation",
+   "input": "ChangeRequest",
+   "output": "ChangeResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Amount",
+    "Cash/Denomination/Piece",
+    "Cash/Denomination/Status"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Amount": "s",
+    "RoundedAmount": "s",
+    "ManualDeposit": "s",
+    "ManualDepositDetails": {
+     "c": {
+      "MainAmount": {
+       "c": {
+        "Amount": "s"
+       }
+      },
+      "ForeignCurrency": {
+       "c": {
+        "PreAmount": "s",
+        "ExchangedAmount": "s"
+       }
+      }
+     }
+    },
+    "DepositCurrency": {
+     "c": {
+      "Currency": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    },
+    "Status": {
+     "c": {
+      "Code": "i",
+      "DevStatus": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    },
+    "Cash": {
+     "l": 1,
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    },
+    "CashInAmountDetails": {
+     "c": {
+      "MainAmount": {
+       "c": {
+        "Amount": "s"
+       }
+      },
+      "ForeignCurrency": {
+       "c": {
+        "PreAmount": "s",
+        "ExchangedAmount": "s"
+       }
+      }
+     }
+    }
+   }
+  },
+  "ChangeCancelOperation": {
+   "action": "ChangeCancelOperation",
+   "input": "ChangeCancelRequest",
+   "output": "ChangeCancelResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "StartCashinOperation": {
+   "action": "StartCashinOperation",
+   "input": "StartCashinRequest",
+   "output": "StartCashinResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "EndCashinOperation": {
+   "action": "EndCashinOperation",
+   "input": "EndCashinRequest",
+   "output": "EndCashinResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "ManualDeposit": "s",
+    "ManualDepositDetails": {
+     "c": {
+      "MainAmount": {
+       "c": {
+        "Amount": "s"
+       }
+      },
+      "ForeignCurrency": {
+       "c": {
+        "PreAmount": "s",
+        "ExchangedAmount": "s"
+       }
+      }
+     }
+    },
+    "DepositCurrency": {
+     "c": {
+      "Currency": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    },
+    "Cash": {
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    },
+    "CashInAmountDetails": {
+     "c": {
+      "MainAmount": {
+       "c": {
+        "Amount": "s"
+       }
+      },
+      "ForeignCurrency": {
+       "c": {
+        "PreAmount": "s",
+        "ExchangedAmount": "s"
+       }
+      }
+     }
+    }
+   }
+  },
+  "CashinCancelOperation": {
+   "action": "CashinCancelOperation",
+   "input": "CashinCancelRequest",
+   "output": "CashinCancelResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "ManualDeposit": "s",
+    "ManualDepositDetails": {
+     "c": {
+      "MainAmount": {
+       "c": {
+        "Amount": "s"
+       }
+      },
+      "ForeignCurrency": {
+       "c": {
+        "PreAmount": "s",
+        "ExchangedAmount": "s"
+       }
+      }
+     }
+    },
+    "DepositCurrency": {
+     "c": {
+      "Currency": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    },
+    "Cash": {
+     "l": 1,
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    },
+    "CashInAmountDetails": {
+     "c": {
+      "MainAmount": {
+       "c": {
+        "Amount": "s"
+       }
+      },
+      "ForeignCurrency": {
+       "c": {
+        "PreAmount": "s",
+        "ExchangedAmount": "s"
+       }
+      }
+     }
+    }
+   }
+  },
+  "CashoutOperation": {
+   "action": "CashoutOperation",
+   "input": "CashoutRequest",
+   "output": "CashoutResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Cash/Denomination/Piece",
+    "Cash/Denomination/Status"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Cash": {
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    }
+   }
+  },
+  "InventoryOperation": {
+   "action": "InventoryOperation",
+   "input": "InventoryRequest",
+   "output": "InventoryResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Cash": {
+     "l": 1,
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    },
+    "CashUnits": {
+     "l": 1,
+     "c": {
+      "CashUnit": {
+       "l": 1,
+       "c": {
+        "Denomination": {
+         "l": 1,
+         "c": {
+          "Piece": "i",
+          "Status": "i"
+         }
+        }
+       }
+      }
+     }
+    },
+    "InvalidCassette": "s"
+   }
+  },
+  "ResetOperation": {
+   "action": "ResetOperation",
+   "input": "ResetRequest",
+   "output": "ResetResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Status": {
+     "c": {
+      "Code": "i",
+      "DevStatus": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    }
+   }
+  },
+  "CollectOperation": {
+   "action": "CollectOperation",
+   "input": "CollectRequest",
+   "output": "CollectResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Cash/Denomination/Piece",
+    "Cash/Denomination/Status"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Cash": {
+     "l": 1,
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    }
+   }
+  },
+  "CounterClearOperation": {
+   "action": "CounterClearOperation",
+   "input": "CounterClearRequest",
+   "output": "CounterClearResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "RegisterEventOperation": {
+   "action": "RegisterEventOperation",
+   "input": "RegisterEventRequest",
+   "output": "RegisterEventResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Url",
+    "Port",
+    "TillID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "UnRegisterEventOperation": {
+   "action": "UnRegisterEventOperation",
+   "input": "UnRegisterEventRequest",
+   "output": "UnRegisterEventResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Url",
+    "Port"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "EventNotificationStatusOperation": {
+   "action": "EventNotificationStatusOperation",
+   "input": "EventNotificationStatusRequest",
+   "output": "EventNotificationStatusResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Url",
+    "Port"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Status": {
+     "c": {
+      "ComStatus": "i"
+     }
+    }
+   }
+  },
+  "LoginUserOperation": {
+   "action": "LoginUserOperation",
+   "input": "LoginUserRequest",
+   "output": "LoginUserResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "User"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "LogoutUserOperation": {
+   "action": "LogoutUserOperation",
+   "input": "LogoutUserRequest",
+   "output": "LogoutUserResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "RomVersionOperation": {
+   "action": "RomVersionOperation",
+   "input": "RomVersionRequest",
+   "output": "RomVersionResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "CUTE": "s",
+    "KERNEL": "s",
+    "UBOOT": "s",
+    "SUBCPU": "s",
+    "RBW10": {
+     "c": {
+      "AP": "s",
+      "BVControl": "s",
+      "BVDownload": "s",
+      "BVSetting": "s",
+      "BVFormat": "s",
+      "BVPLD": "s",
+      "Boot": "s",
+      "IPL": "s",
+      "FPGA": "s"
+     }
+    },
+    "RCW8X": {
+     "c": {
+      "AP": "s",
+      "BV": "s",
+      "Boot": "s",
+      "IPL": "s",
+      "FPGA": "s"
+     }
+    },
+    "RZ50": {
+     "c": {
+      "UP_APL": "s",
+      "BV_CONTROL": "s",
+      "BV_DL": "s",
+      "BV_SET": "s",
+      "BV_FORMAT": "s",
+      "BV_PLD": "s",
+      "LOW_APL": "s",
+      "CST2": "s",
+      "CST4": "s",
+      "CST6": "s",
+      "CST8": "s",
+      "COLLECT": "s"
+     }
+    },
+    "RZ100": {
+     "c": {
+      "UP_APL": "s",
+      "ESCROW": "s",
+      "BV_CONTROL": "s",
+      "BV_DL": "s",
+      "BV_SET": "s",
+      "BV_FORMAT": "s",
+      "BV_PLD": "s",
+      "LOW_APL": "s",
+      "CST1": "s",
+      "CST2": "s",
+      "CST3": "s",
+      "CST4": "s",
+      "CST5": "s",
+      "CST6": "s",
+      "CST7": "s",
+      "CST8": "s",
+      "COLLECT": "s"
+     }
+    },
+    "RBG200": {
+     "c": {
+      "UpperUnit": "s",
+      "BVUnit": "s",
+      "IFBoard": "s",
+      "LowerUnit": "s"
+     }
+    },
+    "RBW100": {
+     "c": {
+      "BV_GENERAL1": "s",
+      "BV_GENERAL2": "s",
+      "IPL": "s",
+      "BV_DL": "s",
+      "BV_AP": "s",
+      "BV_PARAM1": "s",
+      "BV_PARAM2": "s",
+      "BV_FORMAT": "s",
+      "PLD1": "s",
+      "FPGA1": "s",
+      "PLD2": "s",
+      "FPGA2": "s",
+      "UN_GENERAL": "s",
+      "UN_FUNC": "s",
+      "UN_SERIAL": "s",
+      "UN_CC": "s",
+      "UN_CMB": "s",
+      "MAIN_AP": "s",
+      "COLLECT_SERIAL": "s",
+      "SPEC_INFO": "s"
+     }
+    },
+    "RBW100HVE200": {
+     "c": {
+      "BV_GENERAL1": "s",
+      "BV_GENERAL2": "s",
+      "IPL": "s",
+      "BV_AP": "s",
+      "BV_SNAP": "s",
+      "FPGA": "s",
+      "BV_PARAM1": "s",
+      "BV_PARAM2": "s",
+      "BV_SETTINGVALUE": "s",
+      "UN_OPALL1": "s",
+      "UN_OPALL2": "s",
+      "UN_GENERAL": "s",
+      "UN_FUNC": "s",
+      "UN_CC": "s",
+      "UN_CMB": "s",
+      "MAIN_AP": "s",
+      "COLLECT_SERIAL": "s",
+      "SPEC_INFO": "s"
+     }
+    },
+    "RBW150": {
+     "c": {
+      "UP_TOTAL_VERSION": "s",
+      "UP_FW_VERSION": "s",
+      "UP_CPLD_VERSION": "s",
+      "UP_FPGA_VERSION": "s",
+      "LOW_TOTAL_VERSION": "s",
+      "LOW_FW_VERSION": "s",
+      "LOW_CPLD_VERSION": "s",
+      "LOW_FPGA_VERSION": "s",
+      "BV_TOTAL_VERSION1": "s",
+      "BV_TOTAL_VERSION2_NATION_CODE": "s",
+      "BV_TOTAL_VERSION2_DETAIL_INF": "s",
+      "BV_TOTAL_VERSION2_TEMPLATE": "s",
+      "BV_MAIN_CPU_IPL_VERSION": "s",
+      "BV_UNIT_ID": "s",
+      "BV_UNIT_TOTAL_VERSION": "s",
+      "BV_UNIT_FUNCTION_VERSION": "s",
+      "BV_TEMPLATE_LOGICAL_VERSION": "s",
+      "BV_MODEL_CODE": "s"
+     }
+    },
+    "RCW100": {
+     "c": {
+      "CV_AP": "s",
+      "CV_COUNTRY": "s",
+      "MAIN_AP": "s",
+      "SPEC_INFO": "s"
+     }
+    },
+    "RBW50": {
+     "c": {
+      "MAIN_TOTAL_VERSION": "s",
+      "MAIN_FW_VERSION": "s",
+      "MAIN_FPGA_VERSION": "s",
+      "BV_TOTAL_VERSION1": "s",
+      "BV_TOTAL_VERSION2_NATION_CODE": "s",
+      "BV_TOTAL_VERSION2_DETAIL_INF": "s",
+      "BV_TOTAL_VERSION2_TEMPLATE": "s",
+      "BV_MAIN_CPU_IPL_VERSION": "s",
+      "BV_UNIT_ID": "s",
+      "BV_UNIT_TOTAL_VERSION": "s",
+      "BV_UNIT_FUNCTION_VERSION": "s",
+      "BV_TEMPLATE_LOGICAL_VERSION": "s",
+      "BV_MODEL_CODE": "s",
+      "DEVICE_SERIAL_NUMBER": "s",
+      "HARDWARE_REVISION": "s"
+     }
+    },
+    "RCW50": {
+     "c": {
+      "MAIN_TOTAL_VERSION": "s",
+      "MAIN_FW_VERSION": "s",
+      "MAIN_FPGA_VERSION": "s",
+      "RECOGNITION_UNIT_VERSION": "s",
+      "RECOGNITION_UNIT_TEMPLATE_NATION_CODE": "s",
+      "RECOGNITION_UNIT_TEMPLATE_VERSION": "s",
+      "DEVICE_SERIAL_NUMBER": "s"
+     }
+    },
+    "RBW200": {
+     "c": {
+      "MAIN_TOTAL_VERSION": "s",
+      "MAIN_FW_VERSION": "s",
+      "MAIN_FPGA_VERSION": "s",
+      "BV_TOTAL_VERSION1": "s",
+      "BV_TOTAL_VERSION2_NATION_CODE": "s",
+      "BV_TOTAL_VERSION2_DETAIL_INF": "s",
+      "BV_TOTAL_VERSION2_TEMPLATE": "s",
+      "BV_MAIN_CPU_IPL_VERSION": "s",
+      "BV_UNIT_ID": "s",
+      "BV_UNIT_TOTAL_VERSION": "s",
+      "BV_UNIT_FUNCTION_VERSION": "s",
+      "BV_TEMPLATE_LOGICAL_VERSION": "s",
+      "BV_MODEL_CODE": "s",
+      "DEVICE_SERIAL_NUMBER": "s",
+      "HARDWARE_REVISION": "s",
+      "COLLECTION_CONTAINER_SERIAL_NUMBER": "s",
+      "TemplateVersions": {
+       "c": {
+        "TemplateVersion": {
+         "l": 1,
+         "c": {}
+        }
+       }
+      }
+     }
+    },
+    "RCW200": {
+     "c": {
+      "MAIN_TOTAL_VERSION": "s",
+      "MAIN_FW_VERSION": "s",
+      "MAIN_FPGA_VERSION": "s",
+      "RECOGNITION_UNIT_MODEL_CODE": "s",
+      "RECOGNITION_UNIT_NAME": "s",
+      "RECOGNITION_UNIT_TOTAL_VERSION": "s",
+      "RECOGNITION_UNIT_FUNCTION_VERSION": "s",
+      "RECOGNITION_UNIT_SERIAL_NUMBER": "s",
+      "RECOGNITION_TOTAL_VERSION1": "s",
+      "RECOGNITION_TOTAL_VERSION1_AP": "s",
+      "RECOGNITION_TOTAL_VERSION1_FPGA1": "s",
+      "RECOGNITION_TOTAL_VERSION1_FPGA2": "s",
+      "RECOGNITION_TOTAL_VERSION2_ISO": "s",
+      "RECOGNITION_TOTAL_VERSION2_DETAIL_INF": "s",
+      "RECOGNITION_TOTAL_VERSION2_VERSION": "s",
+      "RECOGNITION_TOTAL_VERSION2_MARKET_VERSION": "s",
+      "RECOGNITION_TOTAL_VERSION2_DETAIL_INF2": "s",
+      "DEVICE_SERIAL_NUMBER": "s",
+      "DEVICE_HARDWARE_REVISION": "s",
+      "IF_CASSETTE_SERIAL_NUMBER": "s",
+      "TemplateVersions": {
+       "c": {
+        "TemplateVersion": {
+         "l": 1,
+         "c": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "StartDownloadOperation": {
+   "action": "StartDownloadOperation",
+   "input": "StartDownload",
+   "output": "StartDownloadResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "StartLogreadOperation": {
+   "action": "StartLogreadOperation",
+   "input": "StartLogread",
+   "output": "StartLogreadResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "UpdateManualDepositTotalOperation": {
+   "action": "UpdateManualDepositTotalOperation",
+   "input": "UpdateManualDepositTotalRequest",
+   "output": "UpdateManualDepositTotalResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Amount",
+    "ForeignAmount/Amount"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "RefreshSalesTotalOperation": {
+   "action": "RefreshSalesTotalOperation",
+   "input": "RefreshSalesTotalRequest",
+   "output": "RefreshSalesTotalResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Amount"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "ReturnCashOperation": {
+   "action": "ReturnCashOperation",
+   "input": "ReturnCashRequest",
+   "output": "ReturnCashResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "EnableDenomOperation": {
+   "action": "EnableDenomOperation",
+   "input": "EnableDenomRequest",
+   "output": "EnableDenomResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Cash/Denomination/Piece",
+    "Cash/Denomination/Status"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "DisableDenomOperation": {
+   "action": "DisableDenomOperation",
+   "input": "DisableDenomRequest",
+   "output": "DisableDenomResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Cash/Denomination/Piece",
+    "Cash/Denomination/Status"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "PowerControlOperation": {
+   "action": "PowerControlOperation",
+   "input": "PowerControlRequest",
+   "output": "PowerControlResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Option": {
+     "c": {}
+    }
+   }
+  },
+  "AdjustTimeOperation": {
+   "action": "AdjustTimeOperation",
+   "input": "AdjustTimeRequest",
+   "output": "AdjustTimeResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "StartReplenishmentFromEntranceOperation": {
+   "action": "StartReplenishmentFromEntranceOperation",
+   "input": "StartReplenishmentFromEntranceRequest",
+   "output": "StartReplenishmentFromEntranceResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "EndReplenishmentFromEntranceOperation": {
+   "action": "EndReplenishmentFromEntranceOperation",
+   "input": "EndReplenishmentFromEntranceRequest",
+   "output": "EndReplenishmentFromEntranceResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "ManualDeposit": "s",
+    "DepositCurrency": {
+     "c": {
+      "Currency": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    },
+    "Cash": {
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    }
+   }
+  },
+  "ReplenishmentFromEntranceCancelOperation": {
+   "action": "ReplenishmentFromEntranceCancelOperation",
+   "input": "ReplenishmentFromEntranceCancelRequest",
+   "output": "ReplenishmentFromEntranceCancelResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "ManualDeposit": "s",
+    "DepositCurrency": {
+     "c": {
+      "Currency": {
+       "l": 1,
+       "c": {}
+      }
+     }
+    },
+    "Cash": {
+     "l": 1,
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    }
+   }
+  },
+  "StartReplenishmentFromCassetteOperation": {
+   "action": "StartReplenishmentFromCassetteOperation",
+   "input": "StartReplenishmentFromCassetteRequest",
+   "output": "StartReplenishmentFromCassetteResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "EndReplenishmentFromCassetteOperation": {
+   "action": "EndReplenishmentFromCassetteOperation",
+   "input": "EndReplenishmentFromCassetteRequest",
+   "output": "EndReplenishmentFromCassetteResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "ResultDetail": {
+     "l": 1,
+     "c": {}
+    },
+    "Cash": {
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    }
+   }
+  },
+  "LockUnitOperation": {
+   "action": "LockUnitOperation",
+   "input": "LockUnitRequest",
+   "output": "LockUnitResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "UnLockUnitOperation": {
+   "action": "UnLockUnitOperation",
+   "input": "UnLockUnitRequest",
+   "output": "UnLockUnitResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "OpenExitCoverOperation": {
+   "action": "OpenExitCoverOperation",
+   "input": "OpenExitCoverRequest",
+   "output": "OpenExitCoverResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "CloseExitCoverOperation": {
+   "action": "CloseExitCoverOperation",
+   "input": "CloseExitCoverRequest",
+   "output": "CloseExitCoverResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "EventOfflineRecoveryOperation": {
+   "action": "EventOfflineRecoveryOperation",
+   "input": "EventOfflineRecoveryRequest",
+   "output": "EventOfflineRecoveryResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Url",
+    "Port"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Url": "s"
+   }
+  },
+  "SetExchangeRateOperation": {
+   "action": "SetExchangeRateOperation",
+   "input": "SetExchangeRateRequest",
+   "output": "SetExchangeRateResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "RollbackOperation": {
+   "action": "RollbackOperation",
+   "input": "RollbackRequest",
+   "output": "RollbackResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Cash/Denomination/Piece",
+    "Cash/Denomination/Status"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Cash": {
+     "c": {
+      "Denomination": {
+       "l": 1,
+       "c": {
+        "Piece": "i",
+        "Status": "i"
+       }
+      }
+     }
+    }
+   }
+  },
+  "UpdateSettingFileOperation": {
+   "action": "UpdateSettingFileOperation",
+   "input": "UpdateSettingFileRequest",
+   "output": "UpdateSettingFileResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "SetRestrictionOperation": {
+   "action": "SetRestrictionOperation",
+   "input": "SetRestrictionRequest",
+   "output": "SetRestrictionResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "GetLastResponseOperation": {
+   "action": "GetLastResponseOperation",
+   "input": "GetLastResponseRequest",
+   "output": "GetLastResponseResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "LastResponse": "s"
+   }
+  },
+  "RASSpecialAPIOperation": {
+   "action": "RASSpecialAPIOperation",
+   "input": "RASSpecialAPIRequest",
+   "output": "RASSpecialAPIResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "Option": {
+     "c": {}
+    },
+    "Command": {
+     "c": {
+      "Parameter": "s"
+     }
+    }
+   }
+  },
+  "UpdateDeviceCassetteSettingOperation": {
+   "action": "UpdateDeviceCassetteSettingOperation",
+   "input": "UpdateDeviceCassetteSettingRequest",
+   "output": "UpdateDeviceCassetteSettingResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "DeviceCassetteSettings/DeviceCassetteSetting/Device"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "StartSealingOperation": {
+   "action": "StartSealingOperation",
+   "input": "StartSealingRequest",
+   "output": "StartSealingResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "UpdateCheckOperation": {
+   "action": "UpdateCheckOperation",
+   "input": "UpdateCheckRequest",
+   "output": "UpdateCheckResponse",
+   "prefixed": [
+    "Date",
+    "UpdateTarget"
+   ],
+   "shape": {
+    "ResultCode": "i"
+   }
+  },
+  "AutoRebootChangeOperation": {
+   "action": "AutoRebootChangeOperation",
+   "input": "AutoRebootChangeRequest",
+   "output": "AutoRebootChangeResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "LanguageChangeOperation": {
+   "action": "LanguageChangeOperation",
+   "input": "LanguageChangeRequest",
+   "output": "LanguageChangeResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "Language"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  },
+  "GetSettingFileOperation": {
+   "action": "GetSettingFileOperation",
+   "input": "GetSettingFileRequest",
+   "output": "GetSettingFileResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s",
+    "SettingFile": "s"
+   }
+  },
+  "UserSettingOperation": {
+   "action": "UserSettingOperation",
+   "input": "UserSettingRequest",
+   "output": "UserSettingResponse",
+   "prefixed": [
+    "Id",
+    "SeqNo",
+    "SessionID",
+    "User",
+    "Group",
+    "Password",
+    "NewPassword"
+   ],
+   "shape": {
+    "Id": "s",
+    "SeqNo": "s",
+    "User": "s",
+    "CustomId": "s"
+   }
+  }
+ }
+}

@@ -1,0 +1,2513 @@
+[
+ {
+  "method": "open",
+  "args": [
+   "posadmin",
+   "",
+   "glory-fcc-client"
+  ],
+  "soapAction": "\"OpenOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:OpenRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>1</xsd1:SeqNo><xsd1:User>posadmin</xsd1:User><xsd1:UserPwd></xsd1:UserPwd><xsd1:DeviceName>glory-fcc-client</xsd1:DeviceName></xsd1:OpenRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:OpenResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"20\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:OpenResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "OpenOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "20"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 20,
+   "resultDescription": "20 (session not available)"
+  }
+ },
+ {
+  "method": "registerEvent",
+  "args": [
+   {
+    "sessionId": "",
+    "url": "192.168.0.140",
+    "port": 55561
+   }
+  ],
+  "soapAction": "\"RegisterEventOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:RegisterEventRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>2</xsd1:SeqNo><xsd1:Url>192.168.0.140</xsd1:Url><xsd1:Port>55561</xsd1:Port></xsd1:RegisterEventRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:RegisterEventResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:RegisterEventResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "RegisterEventOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "occupy",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"OccupyOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:OccupyRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>3</xsd1:SeqNo></xsd1:OccupyRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:OccupyResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"4\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:OccupyResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "OccupyOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "4"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 4,
+   "resultDescription": "4 (occupation not available)"
+  }
+ },
+ {
+  "method": "getStatus",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"GetStatus\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:StatusRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>4</xsd1:SeqNo><Option type=\"0\"></Option></xsd1:StatusRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:StatusResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:StatusResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "GetStatus",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "raw": {
+    "attributes": {
+     "n:result": "0"
+    },
+    "Id": "",
+    "SeqNo": "1",
+    "User": ""
+   }
+  }
+ },
+ {
+  "method": "inventory",
+  "args": [
+   "",
+   0
+  ],
+  "soapAction": "\"InventoryOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:InventoryRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>5</xsd1:SeqNo><Option type=\"0\"></Option></xsd1:InventoryRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:InventoryResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"3\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>12</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"2000\" n:devid=\"1\"><n:Piece>8</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"5000\" n:devid=\"1\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"500\" n:devid=\"1\"><n:Piece>20</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"10000\" n:devid=\"1\"><n:Piece>4</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>30</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"100\" n:devid=\"2\"><n:Piece>40</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"50\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"20\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"10\" n:devid=\"2\"><n:Piece>60</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"5\" n:devid=\"2\"><n:Piece>40</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"2\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"1\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash><n:Cash n:type=\"4\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>12</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"2000\" n:devid=\"1\"><n:Piece>8</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"500\" n:devid=\"1\"><n:Piece>20</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"10000\" n:devid=\"1\"><n:Piece>4</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>30</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"100\" n:devid=\"2\"><n:Piece>40</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"50\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"20\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"10\" n:devid=\"2\"><n:Piece>60</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"5\" n:devid=\"2\"><n:Piece>40</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"2\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"1\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash><n:CashUnits n:devid=\"1\"><n:CashUnit n:unitno=\"4043\" n:st=\"2\" n:nf=\"90\" n:ne=\"10\" n:max=\"100\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>12</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4044\" n:st=\"1\" n:nf=\"90\" n:ne=\"10\" n:max=\"100\"><n:Denomination n:cc=\"EUR\" n:fv=\"2000\" n:devid=\"1\"><n:Piece>8</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4045\" n:st=\"1\" n:nf=\"90\" n:ne=\"10\" n:max=\"100\"><n:Denomination n:cc=\"EUR\" n:fv=\"5000\" n:devid=\"1\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4046\" n:st=\"2\" n:nf=\"90\" n:ne=\"10\" n:max=\"100\"><n:Denomination n:cc=\"EUR\" n:fv=\"500\" n:devid=\"1\"><n:Piece>20</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4047\" n:st=\"1\" n:nf=\"90\" n:ne=\"10\" n:max=\"100\"><n:Denomination n:cc=\"EUR\" n:fv=\"10000\" n:devid=\"1\"><n:Piece>4</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4056\" n:st=\"2\" n:nf=\"900\" n:ne=\"0\" n:max=\"1000\"><n:Denomination n:cc=\"EUR\" n:fv=\"2000\" n:devid=\"1\"><n:Piece>4</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>6</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit></n:CashUnits><n:CashUnits n:devid=\"2\"><n:CashUnit n:unitno=\"4048\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>30</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4049\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"100\" n:devid=\"2\"><n:Piece>40</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4050\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"50\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4051\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"20\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4052\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"10\" n:devid=\"2\"><n:Piece>60</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4053\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"5\" n:devid=\"2\"><n:Piece>40</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4054\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"2\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit><n:CashUnit n:unitno=\"4055\" n:st=\"2\" n:nf=\"270\" n:ne=\"30\" n:max=\"300\"><n:Denomination n:cc=\"EUR\" n:fv=\"1\" n:devid=\"2\"><n:Piece>50</n:Piece><n:Status>0</n:Status></n:Denomination></n:CashUnit></n:CashUnits></n:InventoryResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "InventoryOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": [
+    {
+     "attributes": {
+      "n:type": "3"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 12,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "2000",
+        "n:devid": "1"
+       },
+       "Piece": 8,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "5000",
+        "n:devid": "1"
+       },
+       "Piece": 3,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "500",
+        "n:devid": "1"
+       },
+       "Piece": 20,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "10000",
+        "n:devid": "1"
+       },
+       "Piece": 4,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 30,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "100",
+        "n:devid": "2"
+       },
+       "Piece": 40,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "50",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "20",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "10",
+        "n:devid": "2"
+       },
+       "Piece": 60,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "5",
+        "n:devid": "2"
+       },
+       "Piece": 40,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "2",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:type": "4"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 12,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "2000",
+        "n:devid": "1"
+       },
+       "Piece": 8,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "500",
+        "n:devid": "1"
+       },
+       "Piece": 20,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "10000",
+        "n:devid": "1"
+       },
+       "Piece": 4,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 30,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "100",
+        "n:devid": "2"
+       },
+       "Piece": 40,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "50",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "20",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "10",
+        "n:devid": "2"
+       },
+       "Piece": 60,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "5",
+        "n:devid": "2"
+       },
+       "Piece": 40,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "2",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1",
+        "n:devid": "2"
+       },
+       "Piece": 50,
+       "Status": 0
+      }
+     ]
+    }
+   ],
+   "CashUnits": [
+    {
+     "attributes": {
+      "n:devid": "1"
+     },
+     "CashUnit": [
+      {
+       "attributes": {
+        "n:unitno": "4043",
+        "n:st": "2",
+        "n:nf": "90",
+        "n:ne": "10",
+        "n:max": "100"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "1000",
+          "n:devid": "1"
+         },
+         "Piece": 12,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4044",
+        "n:st": "1",
+        "n:nf": "90",
+        "n:ne": "10",
+        "n:max": "100"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "2000",
+          "n:devid": "1"
+         },
+         "Piece": 8,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4045",
+        "n:st": "1",
+        "n:nf": "90",
+        "n:ne": "10",
+        "n:max": "100"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "5000",
+          "n:devid": "1"
+         },
+         "Piece": 3,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4046",
+        "n:st": "2",
+        "n:nf": "90",
+        "n:ne": "10",
+        "n:max": "100"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "500",
+          "n:devid": "1"
+         },
+         "Piece": 20,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4047",
+        "n:st": "1",
+        "n:nf": "90",
+        "n:ne": "10",
+        "n:max": "100"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "10000",
+          "n:devid": "1"
+         },
+         "Piece": 4,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4056",
+        "n:st": "2",
+        "n:nf": "900",
+        "n:ne": "0",
+        "n:max": "1000"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "2000",
+          "n:devid": "1"
+         },
+         "Piece": 4,
+         "Status": 0
+        },
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "1000",
+          "n:devid": "1"
+         },
+         "Piece": 6,
+         "Status": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:devid": "2"
+     },
+     "CashUnit": [
+      {
+       "attributes": {
+        "n:unitno": "4048",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "200",
+          "n:devid": "2"
+         },
+         "Piece": 30,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4049",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "100",
+          "n:devid": "2"
+         },
+         "Piece": 40,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4050",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "50",
+          "n:devid": "2"
+         },
+         "Piece": 50,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4051",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "20",
+          "n:devid": "2"
+         },
+         "Piece": 50,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4052",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "10",
+          "n:devid": "2"
+         },
+         "Piece": 60,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4053",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "5",
+          "n:devid": "2"
+         },
+         "Piece": 40,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4054",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "2",
+          "n:devid": "2"
+         },
+         "Piece": 50,
+         "Status": 0
+        }
+       ]
+      },
+      {
+       "attributes": {
+        "n:unitno": "4055",
+        "n:st": "2",
+        "n:nf": "270",
+        "n:ne": "30",
+        "n:max": "300"
+       },
+       "Denomination": [
+        {
+         "attributes": {
+          "n:cc": "EUR",
+          "n:fv": "1",
+          "n:devid": "2"
+         },
+         "Piece": 50,
+         "Status": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "raw": {
+    "attributes": {
+     "n:result": "0"
+    },
+    "Id": "",
+    "SeqNo": "1",
+    "User": "",
+    "Cash": [
+     {
+      "attributes": {
+       "n:type": "3"
+      },
+      "Denomination": [
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "1000",
+         "n:devid": "1"
+        },
+        "Piece": 12,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "2000",
+         "n:devid": "1"
+        },
+        "Piece": 8,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "5000",
+         "n:devid": "1"
+        },
+        "Piece": 3,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "500",
+         "n:devid": "1"
+        },
+        "Piece": 20,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "10000",
+         "n:devid": "1"
+        },
+        "Piece": 4,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "200",
+         "n:devid": "2"
+        },
+        "Piece": 30,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "100",
+         "n:devid": "2"
+        },
+        "Piece": 40,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "50",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "20",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "10",
+         "n:devid": "2"
+        },
+        "Piece": 60,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "5",
+         "n:devid": "2"
+        },
+        "Piece": 40,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "2",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "1",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       }
+      ]
+     },
+     {
+      "attributes": {
+       "n:type": "4"
+      },
+      "Denomination": [
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "1000",
+         "n:devid": "1"
+        },
+        "Piece": 12,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "2000",
+         "n:devid": "1"
+        },
+        "Piece": 8,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "500",
+         "n:devid": "1"
+        },
+        "Piece": 20,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "10000",
+         "n:devid": "1"
+        },
+        "Piece": 4,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "200",
+         "n:devid": "2"
+        },
+        "Piece": 30,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "100",
+         "n:devid": "2"
+        },
+        "Piece": 40,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "50",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "20",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "10",
+         "n:devid": "2"
+        },
+        "Piece": 60,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "5",
+         "n:devid": "2"
+        },
+        "Piece": 40,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "2",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       },
+       {
+        "attributes": {
+         "n:cc": "EUR",
+         "n:fv": "1",
+         "n:devid": "2"
+        },
+        "Piece": 50,
+        "Status": 0
+       }
+      ]
+     }
+    ],
+    "CashUnits": [
+     {
+      "attributes": {
+       "n:devid": "1"
+      },
+      "CashUnit": [
+       {
+        "attributes": {
+         "n:unitno": "4043",
+         "n:st": "2",
+         "n:nf": "90",
+         "n:ne": "10",
+         "n:max": "100"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "1000",
+           "n:devid": "1"
+          },
+          "Piece": 12,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4044",
+         "n:st": "1",
+         "n:nf": "90",
+         "n:ne": "10",
+         "n:max": "100"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "2000",
+           "n:devid": "1"
+          },
+          "Piece": 8,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4045",
+         "n:st": "1",
+         "n:nf": "90",
+         "n:ne": "10",
+         "n:max": "100"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "5000",
+           "n:devid": "1"
+          },
+          "Piece": 3,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4046",
+         "n:st": "2",
+         "n:nf": "90",
+         "n:ne": "10",
+         "n:max": "100"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "500",
+           "n:devid": "1"
+          },
+          "Piece": 20,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4047",
+         "n:st": "1",
+         "n:nf": "90",
+         "n:ne": "10",
+         "n:max": "100"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "10000",
+           "n:devid": "1"
+          },
+          "Piece": 4,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4056",
+         "n:st": "2",
+         "n:nf": "900",
+         "n:ne": "0",
+         "n:max": "1000"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "2000",
+           "n:devid": "1"
+          },
+          "Piece": 4,
+          "Status": 0
+         },
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "1000",
+           "n:devid": "1"
+          },
+          "Piece": 6,
+          "Status": 0
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "attributes": {
+       "n:devid": "2"
+      },
+      "CashUnit": [
+       {
+        "attributes": {
+         "n:unitno": "4048",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "200",
+           "n:devid": "2"
+          },
+          "Piece": 30,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4049",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "100",
+           "n:devid": "2"
+          },
+          "Piece": 40,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4050",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "50",
+           "n:devid": "2"
+          },
+          "Piece": 50,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4051",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "20",
+           "n:devid": "2"
+          },
+          "Piece": 50,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4052",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "10",
+           "n:devid": "2"
+          },
+          "Piece": 60,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4053",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "5",
+           "n:devid": "2"
+          },
+          "Piece": 40,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4054",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "2",
+           "n:devid": "2"
+          },
+          "Piece": 50,
+          "Status": 0
+         }
+        ]
+       },
+       {
+        "attributes": {
+         "n:unitno": "4055",
+         "n:st": "2",
+         "n:nf": "270",
+         "n:ne": "30",
+         "n:max": "300"
+        },
+        "Denomination": [
+         {
+          "attributes": {
+           "n:cc": "EUR",
+           "n:fv": "1",
+           "n:devid": "2"
+          },
+          "Piece": 50,
+          "Status": 0
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "adjustTime",
+  "args": [
+   "",
+   {
+    "month": 10,
+    "day": 23,
+    "year": 2026
+   },
+   {
+    "hour": 9,
+    "minute": 46,
+    "second": 5
+   }
+  ],
+  "soapAction": "\"AdjustTimeOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:AdjustTimeRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>6</xsd1:SeqNo><Date month=\"10\" day=\"23\" year=\"2026\"></Date><Time hour=\"9\" minute=\"46\" second=\"5\"></Time></xsd1:AdjustTimeRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:AdjustTimeResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:AdjustTimeResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "AdjustTimeOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "change",
+  "args": [
+   "",
+   "4750"
+  ],
+  "soapAction": "\"ChangeOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:ChangeRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>7</xsd1:SeqNo><xsd1:Amount>4750</xsd1:Amount></xsd1:ChangeRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:ChangeResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"1\"><n:Denomination n:cc=\"EUR\" n:fv=\"10000\" n:devid=\"1\"><n:Piece>1</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash><n:Cash n:type=\"2\"><n:Denomination n:cc=\"EUR\" n:fv=\"5000\" n:devid=\"1\"><n:Piece>1</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>1</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"50\" n:devid=\"2\"><n:Piece>1</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash></n:ChangeResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "ChangeOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": [
+    {
+     "attributes": {
+      "n:type": "1"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "10000",
+        "n:devid": "1"
+       },
+       "Piece": 1,
+       "Status": 0
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:type": "2"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "5000",
+        "n:devid": "1"
+       },
+       "Piece": 1,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 1,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "50",
+        "n:devid": "2"
+       },
+       "Piece": 1,
+       "Status": 0
+      }
+     ]
+    }
+   ]
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "cash": [
+    {
+     "attributes": {
+      "n:type": "1"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "10000",
+        "n:devid": "1"
+       },
+       "Piece": 1,
+       "Status": 0
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:type": "2"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "5000",
+        "n:devid": "1"
+       },
+       "Piece": 1,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 1,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "50",
+        "n:devid": "2"
+       },
+       "Piece": 1,
+       "Status": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "method": "changeCancel",
+  "args": [
+   "",
+   0
+  ],
+  "soapAction": "\"ChangeCancelOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:ChangeCancelRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>8</xsd1:SeqNo><Option type=\"0\"></Option></xsd1:ChangeCancelRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:ChangeCancelResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:ChangeCancelResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "ChangeCancelOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "startCashin",
+  "args": [
+   "",
+   0
+  ],
+  "soapAction": "\"StartCashinOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:StartCashinRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>9</xsd1:SeqNo><Option type=\"0\"></Option></xsd1:StartCashinRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:StartCashinResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:StartCashinResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "StartCashinOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "endCashin",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"EndCashinOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:EndCashinRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>10</xsd1:SeqNo></xsd1:EndCashinRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:EndCashinResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"1\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>2</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"10000\" n:devid=\"1\"><n:Piece>1</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash></n:EndCashinResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "EndCashinOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": {
+    "attributes": {
+     "n:type": "1"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "1000",
+       "n:devid": "1"
+      },
+      "Piece": 2,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "10000",
+       "n:devid": "1"
+      },
+      "Piece": 1,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "200",
+       "n:devid": "2"
+      },
+      "Piece": 3,
+      "Status": 0
+     }
+    ]
+   }
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "cash": {
+    "attributes": {
+     "n:type": "1"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "1000",
+       "n:devid": "1"
+      },
+      "Piece": 2,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "10000",
+       "n:devid": "1"
+      },
+      "Piece": 1,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "200",
+       "n:devid": "2"
+      },
+      "Piece": 3,
+      "Status": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "startCashin",
+  "args": [
+   "",
+   0
+  ],
+  "soapAction": "\"StartCashinOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:StartCashinRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>11</xsd1:SeqNo><Option type=\"0\"></Option></xsd1:StartCashinRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:StartCashinResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:StartCashinResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "StartCashinOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "cashinCancel",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"CashinCancelOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:CashinCancelRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>12</xsd1:SeqNo></xsd1:CashinCancelRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:CashinCancelResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"1\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>2</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash><n:Cash n:type=\"2\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>2</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash></n:CashinCancelResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "CashinCancelOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": [
+    {
+     "attributes": {
+      "n:type": "1"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:type": "2"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    }
+   ]
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "cash": [
+    {
+     "attributes": {
+      "n:type": "1"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:type": "2"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "method": "cashout",
+  "args": [
+   "",
+   [
+    {
+     "cc": "EUR",
+     "fv": "1000",
+     "devid": "1",
+     "piece": 2
+    },
+    {
+     "cc": "EUR",
+     "fv": "200",
+     "devid": "2",
+     "piece": 3
+    }
+   ]
+  ],
+  "soapAction": "\"CashoutOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:CashoutRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>13</xsd1:SeqNo><Cash type=\"2\"><Denomination cc=\"EUR\" fv=\"1000\" devid=\"1\"><xsd1:Piece>2</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination><Denomination cc=\"EUR\" fv=\"200\" devid=\"2\"><xsd1:Piece>3</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination></Cash></xsd1:CashoutRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:CashoutResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"2\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>2</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash></n:CashoutResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "CashoutOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": {
+    "attributes": {
+     "n:type": "2"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "1000",
+       "n:devid": "1"
+      },
+      "Piece": 2,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "200",
+       "n:devid": "2"
+      },
+      "Piece": 3,
+      "Status": 0
+     }
+    ]
+   }
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "cash": {
+    "attributes": {
+     "n:type": "2"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "1000",
+       "n:devid": "1"
+      },
+      "Piece": 2,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "200",
+       "n:devid": "2"
+      },
+      "Piece": 3,
+      "Status": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "cashout",
+  "args": [
+   "",
+   [
+    {
+     "cc": "EUR",
+     "fv": "500",
+     "devid": "1",
+     "piece": 1
+    }
+   ]
+  ],
+  "soapAction": "\"CashoutOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:CashoutRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>14</xsd1:SeqNo><Cash type=\"2\"><Denomination cc=\"EUR\" fv=\"500\" devid=\"1\"><xsd1:Piece>1</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination></Cash></xsd1:CashoutRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:CashoutResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"2\"><n:Denomination n:cc=\"EUR\" n:fv=\"500\" n:devid=\"1\"><n:Piece>1</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash></n:CashoutResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "CashoutOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": {
+    "attributes": {
+     "n:type": "2"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "500",
+       "n:devid": "1"
+      },
+      "Piece": 1,
+      "Status": 0
+     }
+    ]
+   }
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "cash": {
+    "attributes": {
+     "n:type": "2"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "500",
+       "n:devid": "1"
+      },
+      "Piece": 1,
+      "Status": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "collect",
+  "args": [
+   "",
+   [
+    {
+     "cc": "EUR",
+     "fv": "1000",
+     "devid": "1",
+     "piece": 2
+    },
+    {
+     "cc": "EUR",
+     "fv": "200",
+     "devid": "2",
+     "piece": 3
+    }
+   ],
+   0
+  ],
+  "soapAction": "\"CollectOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:CollectRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>15</xsd1:SeqNo><Option type=\"0\"></Option><Cash type=\"5\"><Denomination cc=\"EUR\" fv=\"1000\" devid=\"1\"><xsd1:Piece>2</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination><Denomination cc=\"EUR\" fv=\"200\" devid=\"2\"><xsd1:Piece>3</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination></Cash></xsd1:CollectRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:CollectResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:CollectResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "CollectOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "startReplenishmentFromEntrance",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"StartReplenishmentFromEntranceOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:StartReplenishmentFromEntranceRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>16</xsd1:SeqNo></xsd1:StartReplenishmentFromEntranceRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:StartReplenishmentFromEntranceResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:StartReplenishmentFromEntranceResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "StartReplenishmentFromEntranceOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "endReplenishmentFromEntrance",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"EndReplenishmentFromEntranceOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:EndReplenishmentFromEntranceRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>17</xsd1:SeqNo></xsd1:EndReplenishmentFromEntranceRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:EndReplenishmentFromEntranceResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"1\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>2</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"10000\" n:devid=\"1\"><n:Piece>1</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash></n:EndReplenishmentFromEntranceResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "EndReplenishmentFromEntranceOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": {
+    "attributes": {
+     "n:type": "1"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "1000",
+       "n:devid": "1"
+      },
+      "Piece": 2,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "10000",
+       "n:devid": "1"
+      },
+      "Piece": 1,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "200",
+       "n:devid": "2"
+      },
+      "Piece": 3,
+      "Status": 0
+     }
+    ]
+   }
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "cash": {
+    "attributes": {
+     "n:type": "1"
+    },
+    "Denomination": [
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "1000",
+       "n:devid": "1"
+      },
+      "Piece": 2,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "10000",
+       "n:devid": "1"
+      },
+      "Piece": 1,
+      "Status": 0
+     },
+     {
+      "attributes": {
+       "n:cc": "EUR",
+       "n:fv": "200",
+       "n:devid": "2"
+      },
+      "Piece": 3,
+      "Status": 0
+     }
+    ]
+   }
+  }
+ },
+ {
+  "method": "replenishmentFromEntranceCancel",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"ReplenishmentFromEntranceCancelOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:ReplenishmentFromEntranceCancelRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>18</xsd1:SeqNo></xsd1:ReplenishmentFromEntranceCancelRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:ReplenishmentFromEntranceCancelResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User><n:Cash n:type=\"1\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>2</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash><n:Cash n:type=\"2\"><n:Denomination n:cc=\"EUR\" n:fv=\"1000\" n:devid=\"1\"><n:Piece>2</n:Piece><n:Status>0</n:Status></n:Denomination><n:Denomination n:cc=\"EUR\" n:fv=\"200\" n:devid=\"2\"><n:Piece>3</n:Piece><n:Status>0</n:Status></n:Denomination></n:Cash></n:ReplenishmentFromEntranceCancelResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "ReplenishmentFromEntranceCancelOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": "",
+   "Cash": [
+    {
+     "attributes": {
+      "n:type": "1"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:type": "2"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    }
+   ]
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "cash": [
+    {
+     "attributes": {
+      "n:type": "1"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    },
+    {
+     "attributes": {
+      "n:type": "2"
+     },
+     "Denomination": [
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "1000",
+        "n:devid": "1"
+       },
+       "Piece": 2,
+       "Status": 0
+      },
+      {
+       "attributes": {
+        "n:cc": "EUR",
+        "n:fv": "200",
+        "n:devid": "2"
+       },
+       "Piece": 3,
+       "Status": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "method": "lockUnit",
+  "args": [
+   "",
+   1
+  ],
+  "soapAction": "\"LockUnitOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:LockUnitRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>19</xsd1:SeqNo><Option type=\"1\"></Option></xsd1:LockUnitRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:LockUnitResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:LockUnitResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "LockUnitOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "unlockUnit",
+  "args": [
+   "",
+   2
+  ],
+  "soapAction": "\"UnLockUnitOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:UnLockUnitRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>20</xsd1:SeqNo><Option type=\"2\"></Option></xsd1:UnLockUnitRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:UnLockUnitResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:UnLockUnitResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "UnLockUnitOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "openExitCover",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"OpenExitCoverOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:OpenExitCoverRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>21</xsd1:SeqNo></xsd1:OpenExitCoverRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:OpenExitCoverResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:OpenExitCoverResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "OpenExitCoverOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "closeExitCover",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"CloseExitCoverOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:CloseExitCoverRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>22</xsd1:SeqNo></xsd1:CloseExitCoverRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:CloseExitCoverResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:CloseExitCoverResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "CloseExitCoverOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "returnCash",
+  "args": [
+   "",
+   2
+  ],
+  "soapAction": "\"ReturnCashOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:ReturnCashRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>23</xsd1:SeqNo><Option type=\"2\"></Option></xsd1:ReturnCashRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:ReturnCashResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:ReturnCashResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "ReturnCashOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "reset",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"ResetOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:ResetRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>24</xsd1:SeqNo></xsd1:ResetRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:ResetResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:ResetResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "ResetOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "raw": {
+    "attributes": {
+     "n:result": "0"
+    },
+    "Id": "",
+    "SeqNo": "1",
+    "User": ""
+   }
+  }
+ },
+ {
+  "method": "powerControl",
+  "args": [
+   "",
+   1
+  ],
+  "soapAction": "\"PowerControlOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:PowerControlRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>25</xsd1:SeqNo><Option type=\"1\"></Option></xsd1:PowerControlRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:PowerControlResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:PowerControlResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "PowerControlOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "romVersion",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"RomVersionOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:RomVersionRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>26</xsd1:SeqNo></xsd1:RomVersionRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:RomVersionResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:RomVersionResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "RomVersionOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)",
+   "raw": {
+    "attributes": {
+     "n:result": "0"
+    },
+    "Id": "",
+    "SeqNo": "1",
+    "User": ""
+   }
+  }
+ },
+ {
+  "method": "getSettingFile",
+  "args": [
+   "",
+   "AppConfig.xml"
+  ],
+  "soapAction": "\"GetSettingFileOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:GetSettingFileRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>27</xsd1:SeqNo><FileName>AppConfig.xml</FileName></xsd1:GetSettingFileRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:GetSettingFileResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:GetSettingFileResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "GetSettingFileOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "enableDenom",
+  "args": [
+   "",
+   [
+    {
+     "cc": "EUR",
+     "fv": "500",
+     "devid": "1",
+     "piece": 1
+    }
+   ]
+  ],
+  "soapAction": "\"EnableDenomOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:EnableDenomRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>28</xsd1:SeqNo><Cash type=\"5\"><Denomination cc=\"EUR\" fv=\"500\" devid=\"1\"><xsd1:Piece>0</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination></Cash></xsd1:EnableDenomRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:EnableDenomResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:EnableDenomResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "EnableDenomOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "disableDenom",
+  "args": [
+   "",
+   [
+    {
+     "cc": "EUR",
+     "fv": "1000",
+     "devid": "1",
+     "piece": 2
+    },
+    {
+     "cc": "EUR",
+     "fv": "200",
+     "devid": "2",
+     "piece": 3
+    }
+   ]
+  ],
+  "soapAction": "\"DisableDenomOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:DisableDenomRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>29</xsd1:SeqNo><Cash type=\"5\"><Denomination cc=\"EUR\" fv=\"1000\" devid=\"1\"><xsd1:Piece>0</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination><Denomination cc=\"EUR\" fv=\"200\" devid=\"2\"><xsd1:Piece>0</xsd1:Piece><xsd1:Status>0</xsd1:Status></Denomination></Cash></xsd1:DisableDenomRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:DisableDenomResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:DisableDenomResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "DisableDenomOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "release",
+  "args": [
+   ""
+  ],
+  "soapAction": "\"ReleaseOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:ReleaseRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>30</xsd1:SeqNo></xsd1:ReleaseRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:ReleaseResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:ReleaseResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "ReleaseOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "unRegisterEvent",
+  "args": [
+   {
+    "sessionId": "",
+    "url": "192.168.0.140",
+    "port": 55561
+   }
+  ],
+  "soapAction": "\"UnRegisterEventOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:UnRegisterEventRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>31</xsd1:SeqNo><xsd1:Url>192.168.0.140</xsd1:Url><xsd1:Port>55561</xsd1:Port></xsd1:UnRegisterEventRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:UnRegisterEventResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:UnRegisterEventResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "UnRegisterEventOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ },
+ {
+  "method": "close",
+  "args": [
+   "abc123"
+  ],
+  "soapAction": "\"CloseOperation\"",
+  "contentType": "text/xml; charset=utf-8",
+  "request": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"  xmlns:tns=\"http://www.glory.co.jp/bruebox.wsdl\" xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><soap:Body><xsd1:CloseRequest xmlns:xsd1=\"http://www.glory.co.jp/bruebox.xsd\"><xsd1:SeqNo>32</xsd1:SeqNo><xsd1:SessionID>abc123</xsd1:SessionID></xsd1:CloseRequest></soap:Body></soap:Envelope>",
+  "response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"><soapenv:Body><n:CloseResponse xmlns:n=\"http://www.glory.co.jp/bruebox.xsd\" n:result=\"0\"><n:Id></n:Id><n:SeqNo>1</n:SeqNo><n:User></n:User></n:CloseResponse></soapenv:Body></soapenv:Envelope>",
+  "status": 200,
+  "operation": "CloseOperation",
+  "parsed": {
+   "attributes": {
+    "n:result": "0"
+   },
+   "Id": "",
+   "SeqNo": "1",
+   "User": ""
+  },
+  "returned": {
+   "result": 0,
+   "resultDescription": "0 (success)"
+  }
+ }
+]
