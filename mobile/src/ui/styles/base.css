@@ -1,0 +1,394 @@
+/* =========================================================================
+   MedaCash mobile : base et structure de l'écran.
+
+   Classes de taille (largeur de la fenêtre, comme Android) :
+   - compacte  (< 600)      : barre de navigation en bas, une colonne ;
+   - moyenne   (600 à 839)  : rail de navigation à gauche ;
+   - étendue   (≥ 840)      : rail + écrans en deux volets.
+   Téléphone à l'horizontale (hauteur < 500) : rail, deux volets serrés.
+   ========================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font: var(--body-l);
+  color: var(--on-surface);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- structure */
+
+.app {
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  grid-template: "main" minmax(0, 1fr) "nav" auto / minmax(0, 1fr);
+  background: var(--surface);
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barre du haut (top app bar) */
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--appbar-h);
+  padding: var(--s2) var(--s1) var(--s2) var(--s4);
+  padding-top: max(var(--s2), env(safe-area-inset-top));
+  background: var(--surface);
+  transition: background var(--dur-m) var(--ease);
+}
+
+.appbar.is-scrolled {
+  background: var(--surface-container);
+}
+
+.appbar-title {
+  flex: 1;
+  min-width: 0;
+  font: var(--title-l);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appbar-back {
+  margin-left: calc(var(--s2) * -1);
+}
+
+/* Navigation : barre du bas (compacte) */
+.nav {
+  grid-area: nav;
+  display: flex;
+  justify-content: space-around;
+  height: calc(var(--navbar-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface-container);
+}
+
+.nav-brand,
+.nav-foot {
+  display: none;
+}
+
+.nav-items {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.nav-item {
+  flex: 1;
+  max-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  padding: var(--s3) 0 var(--s4);
+  border: 0;
+  background: none;
+  color: var(--on-surface-variant);
+  font: var(--label-m);
+  cursor: pointer;
+}
+
+.nav-pill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 32px;
+  border-radius: var(--shape-full);
+  transition: background var(--dur-m) var(--ease);
+}
+
+.nav-pill svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-item.is-active {
+  color: var(--on-surface);
+  font-weight: 700;
+}
+
+.nav-item.is-active .nav-pill {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.nav-item:active .nav-pill {
+  background: color-mix(in srgb, var(--on-surface) 12%, var(--secondary-container));
+}
+
+.nav-badge {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--shape-full);
+  background: var(--error);
+  color: var(--on-error);
+  font: var(--label-s);
+  line-height: 16px;
+  text-align: center;
+}
+
+/* Pages plein écran (paiement, résultat, sous-écrans sur téléphone) */
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  animation: page-in var(--dur-l) var(--ease-out);
+}
+
+@keyframes page-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Écrans en deux volets (étendue) : par défaut empilés */
+.panes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  min-height: 100%;
+}
+
+.pane {
+  min-width: 0;
+}
+
+.pane-side {
+  display: none;
+}
+
+.screen-pad {
+  padding: 0 var(--s4) var(--s6);
+}
+
+/* ------------------------------------------------- taille moyenne : rail */
+
+@media (min-width: 600px) {
+  .app {
+    grid-template: "nav main" minmax(0, 1fr) / var(--rail-w) minmax(0, 1fr);
+  }
+
+  .nav {
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto;
+    padding: max(var(--s4), env(safe-area-inset-top)) 0 max(var(--s4), env(safe-area-inset-bottom));
+    gap: var(--s3);
+    background: var(--surface);
+    border-right: 1px solid var(--outline-variant);
+  }
+
+  .nav-brand {
+    display: grid;
+    place-items: center;
+    padding-bottom: var(--s3);
+  }
+
+  .nav-brand img {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--shape-m);
+  }
+
+  .nav-items {
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--s3);
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+    max-width: none;
+    padding: 0 0 var(--s1);
+  }
+
+  .nav-foot {
+    display: flex;
+    justify-content: center;
+  }
+
+  .appbar {
+    padding-left: var(--s6);
+  }
+
+  .screen-pad {
+    padding: 0 var(--s6) var(--s6);
+  }
+}
+
+/* ---------------------------------------- taille étendue : deux volets */
+
+@media (min-width: 840px) {
+  .panes {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--s6);
+    padding: 0 var(--s6) var(--s6);
+    min-height: 100%;
+  }
+
+  .pane {
+    flex: 1;
+  }
+
+  .pane-main {
+    flex: 0 1 460px;
+  }
+
+  .pane-side {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+  }
+}
+
+/* Téléphone à l'horizontale : rail, deux volets serrés */
+@media (min-width: 600px) and (max-height: 500px) {
+  .nav {
+    gap: var(--s1);
+    padding-top: var(--s2);
+  }
+
+  .nav-brand {
+    display: none;
+  }
+
+  .nav-item {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .appbar {
+    min-height: 52px;
+  }
+
+  .panes {
+    flex-direction: row;
+    gap: var(--s4);
+    padding: 0 var(--s4) var(--s3);
+  }
+
+  .pane-main {
+    flex: 0 1 50%;
+  }
+
+  .pane-side {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

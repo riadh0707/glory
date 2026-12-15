@@ -7,14 +7,27 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Version : celle de mobile/package.json (ex. 0.9.0 -> code 900).
+def appVersion = new groovy.json.JsonSlurper().parse(file("../../package.json")).version
+def vp = appVersion.tokenize(".-")
+def appVersionCode = vp[0].toInteger() * 10000 + vp[1].toInteger() * 100 + vp[2].toInteger()
+
+// Clé de signature, HORS du dépôt (jamais sur GitHub) : fichier désigné par
+// MEDACASH_KEYSTORE_PROPS, sinon G:/MedaCash/cles-android/keystore.properties.
+// Toutes les versions (essai comme finale) sont signées avec la même clé :
+// les mises à jour s'installent par-dessus sans perdre les données.
+def keyProps = new Properties()
+def keyFile = file(System.getenv("MEDACASH_KEYSTORE_PROPS") ?: "G:/MedaCash/cles-android/keystore.properties")
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
 android {
     namespace = "com.medacash.mobile"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.medacash.mobile"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode appVersionCode
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,10 +35,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    if (keyProps.storeFile) {
+        signingConfigs {
+            medacash {
+                storeFile file(keyProps.storeFile)
+                storePassword keyProps.storePassword
+                keyAlias keyProps.keyAlias
+                keyPassword keyProps.keyPassword
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (keyProps.storeFile) signingConfig signingConfigs.medacash
+        }
         release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Pas de réduction du code : les modules natifs (FccNet, MedaStore)
+            // sont appelés par leur nom depuis la page.
+            minifyEnabled false
+            if (keyProps.storeFile) signingConfig signingConfigs.medacash
         }
     }
 }

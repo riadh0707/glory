@@ -1,0 +1,159 @@
+/* =========================================================================
+   MedaCash mobile : jetons de design.
+   Material Design 3 (rôles de couleur, échelle typographique, formes),
+   aux couleurs de MedaCash (vert #0b7a5e) ; l'« afficheur » sombre du
+   montant et les vraies images d'espèces sont la signature de la marque.
+   Scène d'usage : comptoir de magasin éclairé → thème clair par défaut,
+   thème sombre si le téléphone est en mode sombre.
+   ========================================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  /* Couleurs (rôles Material 3) */
+  --primary: #0b6e55;
+  --on-primary: #ffffff;
+  --primary-container: #a9f0d3;
+  --on-primary-container: #00201a;
+  --secondary: #4a635a;
+  --on-secondary: #ffffff;
+  --secondary-container: #cde9dc;
+  --on-secondary-container: #062019;
+  --tertiary: #7b5800;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #ffdf9e;
+  --on-tertiary-container: #261a00;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --success: #1b7a43;
+  --success-container: #c8f1d2;
+  --on-success-container: #00210d;
+  --warning: #8a5a00;
+  --warning-container: #ffddb3;
+  --on-warning-container: #2c1700;
+
+  --surface: #f5fbf7;
+  --surface-dim: #d6dbd8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eff5f1;
+  --surface-container: #e9efeb;
+  --surface-container-high: #e3eae6;
+  --surface-container-highest: #dde4e0;
+  --on-surface: #171d1a;
+  --on-surface-variant: #3f4945;
+  --outline: #6f7975;
+  --outline-variant: #bec9c3;
+  --scrim: rgba(0, 0, 0, 0.32);
+  --inverse-surface: #2c3230;
+  --inverse-on-surface: #ecf2ee;
+  --inverse-primary: #8dd4b8;
+
+  /* Afficheur de caisse (signature MedaCash) */
+  --display-bg: #0d1f1a;
+  --display-bg-2: #113a2f;
+  --display-ink: #f1fbf7;
+  --display-dim: #8ab3a6;
+
+  /* Typographie : échelle Material 3 (Roboto, police du système Android) */
+  --font: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Roboto Flex", Roboto, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-l: 400 57px/64px var(--font-display);
+  --display-m: 400 45px/52px var(--font-display);
+  --display-s: 400 36px/44px var(--font-display);
+  --headline-l: 400 32px/40px var(--font);
+  --headline-m: 400 28px/36px var(--font);
+  --headline-s: 400 24px/32px var(--font);
+  --title-l: 400 22px/28px var(--font);
+  --title-m: 500 16px/24px var(--font);
+  --title-s: 500 14px/20px var(--font);
+  --body-l: 400 16px/24px var(--font);
+  --body-m: 400 14px/20px var(--font);
+  --body-s: 400 12px/16px var(--font);
+  --label-l: 500 14px/20px var(--font);
+  --label-m: 500 12px/16px var(--font);
+  --label-s: 500 11px/16px var(--font);
+
+  /* Formes */
+  --shape-xs: 4px;
+  --shape-s: 8px;
+  --shape-m: 12px;
+  --shape-l: 16px;
+  --shape-xl: 28px;
+  --shape-full: 999px;
+
+  /* Espacement (base 4) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* Élévation (tonale + ombre douce) */
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.12), 0 1px 3px 1px rgba(0, 0, 0, 0.06);
+  --elev-2: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 6px 2px rgba(0, 0, 0, 0.08);
+  --elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.14);
+
+  /* Mouvement (courbes Material « emphasized ») */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --dur-s: 150ms;
+  --dur-m: 250ms;
+  --dur-l: 400ms;
+
+  /* Tailles de la structure */
+  --appbar-h: 64px;
+  --navbar-h: 80px;
+  --rail-w: 88px;
+  --touch: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #8dd4b8;
+    --on-primary: #00382b;
+    --primary-container: #00513f;
+    --on-primary-container: #a9f0d3;
+    --secondary: #b1ccc0;
+    --on-secondary: #1c352d;
+    --secondary-container: #334b43;
+    --on-secondary-container: #cde9dc;
+    --tertiary: #f6bd48;
+    --on-tertiary: #412d00;
+    --tertiary-container: #5d4200;
+    --on-tertiary-container: #ffdf9e;
+    --error: #ffb4ab;
+    --on-error: #690005;
+    --error-container: #93000a;
+    --on-error-container: #ffdad6;
+    --success: #8fd7a6;
+    --success-container: #00522a;
+    --on-success-container: #c8f1d2;
+    --warning: #ffb95c;
+    --warning-container: #683f00;
+    --on-warning-container: #ffddb3;
+
+    --surface: #0f1512;
+    --surface-dim: #0f1512;
+    --surface-container-lowest: #0a0f0d;
+    --surface-container-low: #171d1a;
+    --surface-container: #1b211e;
+    --surface-container-high: #252b28;
+    --surface-container-highest: #303633;
+    --on-surface: #dee4e0;
+    --on-surface-variant: #bec9c3;
+    --outline: #88938e;
+    --outline-variant: #3f4945;
+    --scrim: rgba(0, 0, 0, 0.5);
+    --inverse-surface: #dee4e0;
+    --inverse-on-surface: #2c3230;
+    --inverse-primary: #0b6e55;
+
+    --display-bg: #06100d;
+    --display-bg-2: #0b2a22;
+  }
+}

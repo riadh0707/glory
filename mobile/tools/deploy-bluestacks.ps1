@@ -28,8 +28,14 @@ if (-not $SkipBuild) {
 if ($Reset) { & $adb -s $dev shell pm clear com.medacash.mobile | Out-Null; "Données de l'appli effacées." }
 & $adb -s $dev forward tcp:55700 tcp:55700 | Out-Null
 & $adb -s $dev shell am start -n com.medacash.mobile/.MainActivity | Out-Null
-Start-Sleep -Seconds 5
-$sock = (& $adb -s $dev shell "cat /proc/net/unix" | Select-String 'webview_devtools_remote_\d+' -AllMatches).Matches.Value | Select-Object -Last 1
-& $adb -s $dev forward --remove tcp:9333 2>$null | Out-Null
+# Débogage de la page : attendre qu'il soit disponible (jusqu'à 30 s).
+$sock = $null
+for ($i = 0; $i -lt 30 -and -not $sock; $i++) {
+  Start-Sleep -Seconds 1
+  $sock = (& $adb -s $dev shell "cat /proc/net/unix" | Select-String 'webview_devtools_remote_\d+' -AllMatches).Matches.Value | Select-Object -Last 1
+}
+Start-Sleep -Seconds 2
+# Ancienne redirection éventuelle (absente au premier lancement : sans importance).
+cmd /c "`"$adb`" -s $dev forward --remove tcp:9333 2>nul" | Out-Null
 & $adb -s $dev forward tcp:9333 "localabstract:$sock" | Out-Null
 "Appli lancée, débogage : $sock -> 127.0.0.1:9333"

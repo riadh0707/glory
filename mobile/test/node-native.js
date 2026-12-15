@@ -123,6 +123,11 @@ module.exports = function nodeNative({ storeDir, androidId = "test-android-id" }
     async storeRemove(rel) {
       fs.rmSync(safe(rel), { recursive: true, force: true });
     },
+    shared: [],
+    async storeShare(rel, opts) {
+      if (!fs.existsSync(safe(rel))) throw new Error("Partage impossible (" + rel + ") : fichier introuvable");
+      this.shared.push({ path: rel, ...opts });
+    },
     closeAll() {
       for (const s of sockets.values()) s.destroy();
       if (server) server.close();

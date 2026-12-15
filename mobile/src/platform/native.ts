@@ -42,6 +42,8 @@ export interface Native {
   storeLoadAll(): Promise<Array<{ path: string; data: string }>>;
   storeWrite(path: string, base64: string): Promise<void>;
   storeRemove(path: string): Promise<void>;
+  /** Partage d'un fichier enregistré (chemin relatif au dossier MedaCash). */
+  storeShare(path: string, opts: { mime: string; title: string; text?: string }): Promise<void>;
 }
 
 let native: Native | null = null;
@@ -88,5 +90,6 @@ export async function capacitorNative(): Promise<Native> {
     storeLoadAll: async () => (await wrap(store.loadAll())).files ?? [],
     storeWrite: (path, data) => wrap(store.write({ path, data })),
     storeRemove: (path) => wrap(store.remove({ path })),
+    storeShare: (path, opts) => wrap(store.share({ path, ...opts })),
   };
 }

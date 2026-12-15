@@ -100,6 +100,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const stats = await api.call("stats.period", today, today);
   check("Statistiques", stats && stats.salesCents >= 4750, `CA ${stats && stats.salesCents}`);
 
+  // --- rapport d'assistance (même code que Windows) : créé, envoyé au serveur, partageable
+  const rep = await api.call("diag.report");
+  check("Rapport d'assistance créé", rep.ok === true && typeof rep.path === "string", rep.message);
+  if (process.env.SKIP_REPORT_UPLOAD !== "1") check("Rapport envoyé au support (serveur de licences)", rep.sent === true, rep.message);
+  native.shared.length = 0;
+  await window.medacashShare(rep.path, { mime: "text/plain", title: "Rapport d'assistance MedaCash" });
+  const sh = native.shared[0];
+  const md = sh ? fs.readFileSync(path.join(STORE, sh.path), "utf8") : "";
+  check("Rapport partageable (fichier enregistré sur l'appareil)", !!sh && md.length > 1000, sh ? `${sh.path} (${md.length} car.)` : "rien partagé");
+  check("Rapport : appareil décrit, ventes et événements machine inclus", /Plateforme : android/.test(md) && /ChangeOperation/.test(md) && /Journal complet/.test(md), (md.match(/- Plateforme.*$/m) || [""])[0]);
+
   const disc = await api.call("fcc.disconnect");
   check("Déconnexion", disc.ok === true, disc.message);
 

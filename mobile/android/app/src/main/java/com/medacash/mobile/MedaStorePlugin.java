@@ -1,6 +1,11 @@
 package com.medacash.mobile;
 
+import android.content.ClipData;
+import android.content.Intent;
+import android.net.Uri;
 import android.util.Base64;
+
+import androidx.core.content.FileProvider;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -119,6 +124,54 @@ public class MedaStorePlugin extends Plugin {
                 call.resolve();
             } catch (Exception e) {
                 call.reject("Suppression impossible (" + rel + ") : " + e.getMessage());
+            }
+        });
+    }
+
+    /**
+     * Partage d'un fichier (rapport d'assistance…) par les applis de
+     * l'appareil : WhatsApp, e-mail, Drive… Le fichier est copié dans le
+     * cache (dossier déclaré dans file_paths.xml) puis proposé au choix.
+     * Passe par le fil des écritures : les enregistrements en cours sont finis.
+     */
+    @PluginMethod
+    public void share(PluginCall call) {
+        String rel = call.getString("path", "");
+        String mime = call.getString("mime", "text/plain");
+        String title = call.getString("title", "MedaCash");
+        String text = call.getString("text", "");
+        writer.execute(() -> {
+            try {
+                File f = resolve(rel);
+                if (!f.isFile()) throw new IOException("fichier introuvable");
+                File dir = new File(getContext().getCacheDir(), "partage");
+                if (!dir.exists()) dir.mkdirs();
+                File out = new File(dir, f.getName());
+                try (FileInputStream in = new FileInputStream(f); FileOutputStream o = new FileOutputStream(out)) {
+                    byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
+                }
+                Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", out);
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType(mime);
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                send.putExtra(Intent.EXTRA_SUBJECT, title);
+                if (!text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
+                send.setClipData(ClipData.newRawUri(title, uri));
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Intent chooser = Intent.createChooser(send, title);
+                chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                getActivity().runOnUiThread(() -> {
+                    try {
+                        getActivity().startActivity(chooser);
+                        call.resolve();
+                    } catch (Exception e) {
+                        call.reject("Partage impossible : " + e.getMessage());
+                    }
+                });
+            } catch (Exception e) {
+                call.reject("Partage impossible (" + rel + ") : " + e.getMessage());
             }
         });
     }

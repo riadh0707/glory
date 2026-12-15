@@ -11,7 +11,8 @@
 import initSqlJs from "sql.js";
 import { backendReady, installWindowApi } from "./bridge";
 import { capacitorNative, Native, setNative } from "../platform/native";
-import { loadFiles, provideVirtualFile, flush } from "../shims/fs";
+import { loadFiles, provideVirtualFile, flush, DATA_ROOT, existsSync, readFileSync, writeFileSync } from "../shims/fs";
+import { app } from "../shims/electron";
 import { initSqlite, saveAllNow } from "../shims/sqlite";
 import { setDeviceNetwork } from "../shims/os";
 import { setTransport } from "../shims/soap";
@@ -35,6 +36,16 @@ export async function startBackend(native: Native, sqlInit: () => ReturnType<typ
   setNative(native);
   const info = await native.deviceInfo();
   setDeviceNetwork(`${info.manufacturer} ${info.model}`.trim(), info.ips);
+  // Décrit l'appareil dans le rapport d'assistance (« Plateforme : android … »).
+  const webview = /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? "?";
+  process.arch = `${info.manufacturer} ${info.model}, Android ${info.release}, WebView ${webview}`;
+  process.version = "mobile";
+  // Partage d'un fichier de MedaCash (rapport d'assistance) : écritures terminées d'abord.
+  (window as unknown as { medacashShare: unknown }).medacashShare = async (file: string, opts: { mime: string; title: string; text?: string }) => {
+    await flush();
+    const rel = file.startsWith(DATA_ROOT + "/") ? file.slice(DATA_ROOT.length + 1) : file;
+    await native.storeShare(rel, opts);
+  };
   // Identifiant de l'appareil pour la licence (lu par core/license comme /etc/machine-id).
   provideVirtualFile("/etc/machine-id", info.androidId || "android-inconnu");
   await loadFiles();
@@ -44,10 +55,45 @@ export async function startBackend(native: Native, sqlInit: () => ReturnType<typ
     return { status: r.status, body: r.body ?? "" };
   });
   await import("../../../client/src/main/main");
+  // Avant chaque connexion à la machine : adresse de la tablette à jour.
+  const api = (window as unknown as { api: { call: (a: string, ...args: unknown[]) => Promise<unknown> } }).api;
+  const call = api.call;
+  api.call = async (action: string, ...args: unknown[]) => {
+    if (action === "fcc.connect") await refreshCallbackIp(native);
+    return call(action, ...args);
+  };
   backendReady();
 }
 
-if (typeof window !== "undefined" && (window as unknown as { Capacitor?: unknown }).Capacitor) {
+/**
+ * La machine renvoie ses événements (comptage en direct, fin d'opération) à
+ * l'adresse IP de la tablette enregistrée dans les réglages. Le Wi-Fi peut
+ * donner une autre adresse à la tablette (redémarrage, box changée) : si
+ * l'adresse enregistrée n'est plus la sienne, on prend celle de la tablette
+ * sur le même réseau que la machine (mêmes trois premiers nombres).
+ */
+export async function refreshCallbackIp(native: Native): Promise<void> {
+  try {
+    const file = `${app.getPath("userData")}/fcc-config.json`;
+    if (!existsSync(file)) return;
+    const cfg = JSON.parse(readFileSync(file, "utf8")) as { soapEndpoint?: string; callbackIp?: string };
+    const info = await native.deviceInfo();
+    setDeviceNetwork(`${info.manufacturer} ${info.model}`.trim(), info.ips);
+    const ips = info.ips.map((i) => i.address).filter((a) => !a.startsWith("127."));
+    if (!ips.length || (cfg.callbackIp && ips.includes(cfg.callbackIp)) || !cfg.soapEndpoint) return;
+    const net3 = (ip: string) => ip.split(".").slice(0, 3).join(".");
+    const host = new URL(cfg.soapEndpoint).hostname;
+    const same = ips.find((a) => net3(a) === net3(host));
+    if (!same) return;
+    console.info(`[réseau] adresse de la tablette : ${cfg.callbackIp || "(vide)"} -> ${same}`);
+    cfg.callbackIp = same;
+    writeFileSync(file, JSON.stringify(cfg, null, 2), "utf8");
+  } catch (e) {
+    console.warn("[réseau] adresse de la tablette non vérifiée", e);
+  }
+}
+
+if (typeof window !== "undefined" && (window as unknown as { Capacitor?: unknown }).Capacitor && !(window as unknown as { __medacashTooOld?: boolean }).__medacashTooOld) {
   // Appli en arrière-plan ou fermée : les bases modifiées sont enregistrées tout de suite.
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {

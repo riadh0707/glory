@@ -22,9 +22,25 @@ const WWW = path.join(M, "www");
 // 1. Interface de MedaCash Windows (même code, mêmes écrans, même traduction).
 execSync("npm run build", { cwd: CLIENT, stdio: "inherit" });
 
-// 2. Copie de l'interface.
+// 2. Interface mobile (src/ui) : page, images de MedaCash, traduction néerlandaise.
 fs.rmSync(WWW, { recursive: true, force: true });
-fs.cpSync(path.join(CLIENT, "dist", "ui"), WWW, { recursive: true });
+fs.mkdirSync(WWW, { recursive: true });
+fs.cpSync(path.join(CLIENT, "src", "ui", "img"), path.join(WWW, "img"), { recursive: true });
+for (const f of ["i18n.js", "i18n-nl.js"]) fs.copyFileSync(path.join(CLIENT, "dist", "ui", f), path.join(WWW, f));
+fs.copyFileSync(path.join(M, "src", "ui", "index.html"), path.join(WWW, "index.html"));
+fs.copyFileSync(path.join(M, "src", "ui", "compat.js"), path.join(WWW, "compat.js"));
+esbuild.buildSync({
+  entryPoints: [path.join(M, "src", "ui", "main.ts")],
+  bundle: true,
+  platform: "browser",
+  format: "iife",
+  target: ["chrome90"],
+  outfile: path.join(WWW, "ui.js"),
+  sourcemap: "linked",
+  logLevel: "warning",
+});
+const css = ["tokens", "base", "components", "screens"].map((n) => fs.readFileSync(path.join(M, "src", "ui", "styles", `${n}.css`), "utf8")).join("\n");
+fs.writeFileSync(path.join(WWW, "ui.css"), css);
 
 // 3. Partie « logiciel ».
 const version = require(path.join(M, "package.json")).version;
@@ -39,12 +55,6 @@ esbuild.buildSync({
 // 4. Moteur SQLite et branchement dans la page.
 // Version « browser » de sql.js (choisie par esbuild) : elle charge sql-wasm-browser.wasm.
 fs.copyFileSync(path.join(M, "node_modules", "sql.js", "dist", "sql-wasm-browser.wasm"), path.join(WWW, "sql-wasm-browser.wasm"));
-const indexPath = path.join(WWW, "index.html");
-let html = fs.readFileSync(indexPath, "utf8");
-html = html.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'");
-html = html.replace('<script src="./i18n-nl.js"></script>', '<script src="./backend.js"></script>\n<script src="./i18n-nl.js"></script>');
-if (!html.includes("backend.js") || !html.includes("wasm-unsafe-eval")) throw new Error("index.html : branchement impossible.");
-html = html.replace('<meta name="viewport" content="width=device-width, initial-scale=1" />', '<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />');
-fs.writeFileSync(indexPath, html);
+// La page de l'interface mobile charge déjà backend.js et autorise le moteur SQLite.
 
 console.log(`www/ prêt (MedaCash mobile ${version}).`);
