@@ -7,6 +7,7 @@ import { icon } from "../icons";
 import { S } from "../state";
 import { push } from "../shell";
 import { busy, confirm, report, sheet, snackbar } from "../ui";
+import { DeviceIp, pickDeviceIp } from "../../platform/device-ip";
 
 const EURO_NOTES = [50000, 20000, 10000, 5000, 2000, 1000, 500];
 const EURO_COINS = [200, 100, 50, 20, 10, 5, 2, 1];
@@ -38,13 +39,34 @@ function page(el: HTMLElement, inner: string): void {
 
 // ------------------------------------------------------------- machine
 
+/** Adresse de la tablette saisie à la main (sinon automatique). Lu aussi par backend/boot.ts. */
+const MANUAL_IP_KEY = "medacash.callbackIpManual";
+function manualIp(): boolean {
+  try {
+    return localStorage.getItem(MANUAL_IP_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function setManualIp(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(MANUAL_IP_KEY, "1");
+    else localStorage.removeItem(MANUAL_IP_KEY);
+  } catch {
+    /* stockage indisponible */
+  }
+}
+
 async function connection(el: HTMLElement): Promise<void> {
   const fcc = await window.api.call<FccConnectionConfig>("settings.fccGet");
   page(
     el,
     `<form class="form-stack" id="f-fcc">
       <div class="field"><label for="fc-ep">Adresse de la machine Glory</label><input id="fc-ep" name="soapEndpoint" value="${esc(fcc.soapEndpoint)}" placeholder="https://192.168.0.25/axis2/services/BrueBoxService" inputmode="url" autocapitalize="off"></div>
-      <div class="field"><label for="fc-ip">Adresse IP de cet appareil (pour les événements)</label><input id="fc-ip" name="callbackIp" value="${esc(fcc.callbackIp)}" placeholder="192.168.0.15" inputmode="decimal">
+      <div class="field"><label>Adresse IP de cette tablette</label>
+        <div class="auto-ip"><b id="fc-ip-auto">…</b><small id="fc-ip-note">Détectée automatiquement, mise à jour à chaque connexion.</small></div></div>
+      <label class="switch-row"><span><b>Saisir l'adresse de la tablette à la main</b><small>Seulement si le support le demande.</small></span><input type="checkbox" class="switch" id="fc-manual" ${manualIp() ? "checked" : ""}></label>
+      <div class="field" id="fc-ip-field" ${manualIp() ? "" : "hidden"}><label for="fc-ip">Adresse IP saisie à la main</label><input id="fc-ip" name="callbackIp" value="${esc(fcc.callbackIp)}" placeholder="192.168.0.15" inputmode="decimal">
         <span class="field-hint" id="fc-ips"></span></div>
       <div class="field"><label for="fc-port">Port des événements</label><input id="fc-port" name="eventTcpPort" type="number" inputmode="numeric" value="${fcc.eventTcpPort}"></div>
       <label class="switch-row"><span><b>Exiger un certificat HTTPS valide</b><small>À laisser décoché pour une machine Glory (certificat auto-signé).</small></span><input type="checkbox" class="switch" name="rejectUnauthorized" ${fcc.rejectUnauthorized ? "checked" : ""}></label>
@@ -54,25 +76,44 @@ async function connection(el: HTMLElement): Promise<void> {
       <button class="btn btn-filled btn-lg btn-block">Enregistrer</button>
     </form>`
   );
-  // Adresses IP de l'appareil (module natif) : un appui remplit le champ.
+  // Adresses IP de la tablette (module natif) : choix automatique (comme à la
+  // connexion), mis à jour quand l'adresse de la machine change.
+  let deviceIps: DeviceIp[] = [];
   try {
-    const cap = (window as unknown as { Capacitor?: { Plugins?: Record<string, { deviceInfo?: () => Promise<{ ips: Array<{ address: string }> }> }> } }).Capacitor;
-    const info = await cap?.Plugins?.FccNet?.deviceInfo?.();
-    const ips = (info?.ips ?? []).map((i) => i.address).filter((a) => !a.startsWith("127."));
-    if (ips.length)
-      $("#fc-ips", el).innerHTML = `Adresse(s) de cet appareil : ${ips.map((a) => `<button type="button" class="btn btn-text" data-ip="${esc(a)}">${esc(a)}</button>`).join(" ")}`;
-    for (const b of $$<HTMLButtonElement>("[data-ip]", el)) b.addEventListener("click", () => ($<HTMLInputElement>("#fc-ip", el).value = b.dataset.ip!));
+    const cap = (window as unknown as { Capacitor?: { Plugins?: Record<string, { deviceInfo?: () => Promise<{ ips: DeviceIp[] }> }> } }).Capacitor;
+    deviceIps = (await cap?.Plugins?.FccNet?.deviceInfo?.())?.ips ?? [];
   } catch {
     /* pas d'information réseau */
   }
+  const ipInput = $<HTMLInputElement>("#fc-ip", el);
+  const autoIp = () => pickDeviceIp(deviceIps, $<HTMLInputElement>("#fc-ep", el).value.trim(), fcc.callbackIp);
+  const showAuto = () => {
+    const ip = autoIp();
+    $("#fc-ip-auto", el).textContent = ip || "Introuvable";
+    $("#fc-ip-note", el).textContent = ip ? "Détectée automatiquement, mise à jour à chaque connexion." : "Aucune adresse : la tablette est-elle connectée au Wi-Fi ?";
+  };
+  showAuto();
+  $("#fc-ep", el).addEventListener("input", showAuto);
+  const usable = deviceIps.map((i) => i.address).filter((a) => !a.startsWith("127."));
+  if (usable.length)
+    $("#fc-ips", el).innerHTML = `Adresse(s) de cette tablette : ${usable.map((a) => `<button type="button" class="btn btn-text" data-ip="${esc(a)}">${esc(a)}</button>`).join(" ")}`;
+  for (const b of $$<HTMLButtonElement>("[data-ip]", el)) b.addEventListener("click", () => (ipInput.value = b.dataset.ip!));
+  $<HTMLInputElement>("#fc-manual", el).addEventListener("change", (e) => {
+    const on = (e.currentTarget as HTMLInputElement).checked;
+    $("#fc-ip-field", el).hidden = !on;
+    if (on && !ipInput.value) ipInput.value = autoIp();
+  });
   $<HTMLFormElement>("#f-fcc", el).addEventListener("submit", async (e) => {
     e.preventDefault();
     const v = formObj(e.currentTarget as HTMLFormElement);
     const port = Number(v.eventTcpPort);
     if (!/^https?:\/\/.+/.test(v.soapEndpoint)) return snackbar("L'adresse doit commencer par http:// ou https://", "error");
-    if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(v.callbackIp.trim())) return snackbar("Adresse IP de cet appareil invalide (ex. 192.168.0.15).", "error");
+    const manual = $<HTMLInputElement>("#fc-manual", el).checked;
+    const callbackIp = manual ? v.callbackIp.trim() : autoIp();
+    if (manual && !/^\d{1,3}(\.\d{1,3}){3}$/.test(callbackIp)) return snackbar("Adresse IP de la tablette invalide (ex. 192.168.0.15).", "error");
     if (!(port > 0 && port < 65536)) return snackbar("Port invalide.", "error");
-    await window.api.call("settings.fccSave", { soapEndpoint: v.soapEndpoint.trim(), callbackIp: v.callbackIp.trim(), eventTcpPort: port, rejectUnauthorized: !!v.rejectUnauthorized, userId: v.userId.trim(), userPwd: v.userPwd });
+    setManualIp(manual);
+    await window.api.call("settings.fccSave", { soapEndpoint: v.soapEndpoint.trim(), callbackIp, eventTcpPort: port, rejectUnauthorized: !!v.rejectUnauthorized, userId: v.userId.trim(), userPwd: v.userPwd });
     snackbar(S.cashier.connection === "connected" ? "Enregistré. Reconnectez la machine pour l'appliquer." : "Enregistré.", "ok");
   });
 }

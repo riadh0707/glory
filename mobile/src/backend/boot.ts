@@ -11,7 +11,8 @@
 import initSqlJs from "sql.js";
 import { backendReady, installWindowApi } from "./bridge";
 import { capacitorNative, Native, setNative } from "../platform/native";
-import { loadFiles, provideVirtualFile, flush, DATA_ROOT, existsSync, readFileSync, writeFileSync } from "../shims/fs";
+import { loadFiles, provideVirtualFile, flush, DATA_ROOT, existsSync, readFileSync, writeFileSync, mkdirSync } from "../shims/fs";
+import { pickDeviceIp } from "../platform/device-ip";
 import { app } from "../shims/electron";
 import { initSqlite, saveAllNow } from "../shims/sqlite";
 import { setDeviceNetwork } from "../shims/os";
@@ -33,7 +34,9 @@ function fatal(err: unknown): void {
 }
 
 export async function startBackend(native: Native, sqlInit: () => ReturnType<typeof initSqlJs>): Promise<void> {
+  const step = (s: string) => console.info(`[démarrage] ${s}`);
   setNative(native);
+  step("appareil");
   const info = await native.deviceInfo();
   setDeviceNetwork(`${info.manufacturer} ${info.model}`.trim(), info.ips);
   // Décrit l'appareil dans le rapport d'assistance (« Plateforme : android … »).
@@ -48,12 +51,15 @@ export async function startBackend(native: Native, sqlInit: () => ReturnType<typ
   };
   // Identifiant de l'appareil pour la licence (lu par core/license comme /etc/machine-id).
   provideVirtualFile("/etc/machine-id", info.androidId || "android-inconnu");
+  step("fichiers");
   await loadFiles();
+  step("bases");
   await initSqlite(sqlInit);
   setTransport(async (req) => {
     const r = await native.httpRequest({ url: req.url, method: "POST", headers: req.headers, body: req.body, timeoutMs: req.timeoutMs, insecure: req.insecure });
     return { status: r.status, body: r.body ?? "" };
   });
+  step("logiciel");
   await import("../../../client/src/main/main");
   // Avant chaque connexion à la machine : adresse de la tablette à jour.
   const api = (window as unknown as { api: { call: (a: string, ...args: unknown[]) => Promise<unknown> } }).api;
@@ -63,30 +69,29 @@ export async function startBackend(native: Native, sqlInit: () => ReturnType<typ
     return call(action, ...args);
   };
   backendReady();
+  step("prêt");
 }
 
 /**
- * La machine renvoie ses événements (comptage en direct, fin d'opération) à
- * l'adresse IP de la tablette enregistrée dans les réglages. Le Wi-Fi peut
- * donner une autre adresse à la tablette (redémarrage, box changée) : si
- * l'adresse enregistrée n'est plus la sienne, on prend celle de la tablette
- * sur le même réseau que la machine (mêmes trois premiers nombres).
+ * Adresse IP de la tablette (où la machine renvoie ses événements) remplie et
+ * tenue à jour automatiquement avant chaque connexion : première
+ * installation, Wi-Fi qui donne une nouvelle adresse, box changée…
+ * (choix : platform/device-ip.ts). Les autres réglages ne sont pas touchés.
  */
 export async function refreshCallbackIp(native: Native): Promise<void> {
   try {
+    // Adresse saisie à la main dans les réglages (cas particulier) : on n'y touche pas.
+    if (localStorage.getItem("medacash.callbackIpManual") === "1") return;
     const file = `${app.getPath("userData")}/fcc-config.json`;
-    if (!existsSync(file)) return;
-    const cfg = JSON.parse(readFileSync(file, "utf8")) as { soapEndpoint?: string; callbackIp?: string };
+    const cfg = (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}) as { soapEndpoint?: string; callbackIp?: string };
     const info = await native.deviceInfo();
     setDeviceNetwork(`${info.manufacturer} ${info.model}`.trim(), info.ips);
-    const ips = info.ips.map((i) => i.address).filter((a) => !a.startsWith("127."));
-    if (!ips.length || (cfg.callbackIp && ips.includes(cfg.callbackIp)) || !cfg.soapEndpoint) return;
-    const net3 = (ip: string) => ip.split(".").slice(0, 3).join(".");
-    const host = new URL(cfg.soapEndpoint).hostname;
-    const same = ips.find((a) => net3(a) === net3(host));
-    if (!same) return;
-    console.info(`[réseau] adresse de la tablette : ${cfg.callbackIp || "(vide)"} -> ${same}`);
-    cfg.callbackIp = same;
+    const ip = pickDeviceIp(info.ips, cfg.soapEndpoint, cfg.callbackIp);
+    if (!ip || ip === cfg.callbackIp) return;
+    console.info(`[réseau] adresse de la tablette : ${cfg.callbackIp || "(vide)"} -> ${ip}`);
+    cfg.callbackIp = ip;
+    // Fichier partiel accepté : les réglages absents gardent leur valeur par défaut.
+    mkdirSync(app.getPath("userData"), { recursive: true });
     writeFileSync(file, JSON.stringify(cfg, null, 2), "utf8");
   } catch (e) {
     console.warn("[réseau] adresse de la tablette non vérifiée", e);

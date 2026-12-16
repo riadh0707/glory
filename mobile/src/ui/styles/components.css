@@ -1215,3 +1215,23 @@ body.no-nav .snackbar {
   min-height: 40px;
   padding: 0 var(--s2);
 }
+
+/* Valeur détectée automatiquement (ex. adresse IP de la tablette). */
+.auto-ip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--shape-m);
+  background: var(--surface-container);
+}
+
+.auto-ip b {
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.auto-ip small {
+  color: var(--on-surface-variant);
+}

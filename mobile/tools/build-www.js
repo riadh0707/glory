@@ -51,6 +51,10 @@ esbuild.buildSync({
   outfile: path.join(WWW, "backend.js"),
   sourcemap: "linked",
 });
+// Garde-fou : la partie « logiciel » doit se lancer d'elle-même dans l'appli
+// (sinon l'appli reste bloquée sur un écran vide, sans erreur).
+if (!/capacitorNative\(\)\s*\.then\(/.test(fs.readFileSync(path.join(WWW, "backend.js"), "utf8")))
+  throw new Error("backend.js ne lance pas le logiciel au démarrage (bloc de lancement absent de src/backend/boot.ts).");
 
 // 4. Moteur SQLite et branchement dans la page.
 // Version « browser » de sql.js (choisie par esbuild) : elle charge sql-wasm-browser.wasm.
